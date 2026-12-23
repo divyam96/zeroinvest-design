@@ -70,3 +70,14 @@ Bundled files available via `get_skill_resources`:
 - **Calm, not cold · Precise, not technical · Confident, not boastful.**
 - Primary tagline: *"Calm wealth. Zero compromise."* · Short: *"Growth, secured."* · Acquisition: *"Start from zero risk."*
 - Avoid hype, artificial urgency, rocket emojis, or guaranteed-return claims. Include on marketing/external materials: *"Investing involves risk. Past performance does not guarantee future results."*
+
+## 8. Asset Distribution (GitHub vs. Google Drive)
+
+ZeroInvest maintains two parallel homes for design assets — always respect this split when publishing or updating files:
+
+- **GitHub (`divyam96/zeroinvest-design`) — For Everyone (Machines + Humans)**:
+  - Canonical version-controlled source of truth containing `tokens/` (`tokens.json`, `tokens.css`, `tailwind.preset.js`), `logos/` (SVG + PNG), `templates/` (`.pptx`, `build_pptx_template.py`, `web-starter.html`), `reference/` (interactive HTML), `skill/`, and `README.md`.
+- **Google Drive (`zeroinvest-design/`, folder ID `1aOGMoV4MNgTGbxiaNl1MIuonsto2SX4j`) — Strictly Human-Readable Only**:
+  - Contains **only** executive/designer-ready formats: full-color PDFs (`ZeroInvest Brand Guidelines.pdf`, `ZeroInvest Brand Identity Kit.pdf`, `ZeroInvest v2 Wireframes.pdf`), `Presentations/ZeroInvest_Presentation_Template.pptx`, and `Logos/` (SVGs + `PNG/`).
+  - **Never upload machine/code files** (`.css`, `.json`, `.js`, `.py`, `.html`, `.md`) to the Google Drive folder. When updating guidelines, brand kits, or wireframes, commit source updates to GitHub and export/update full-color PDFs in-place on Google Drive.
+

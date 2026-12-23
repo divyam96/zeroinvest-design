@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroInvest v2 — Interactive Wireframe Showcase</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* ZeroInvest v2 Design Tokens (scoped to the wireframe preview) */
+    .zi-preview {
+      --zi-hero: #2D1B4E;
+      --zi-slate: #3D2B5E;
+      --zi-accent: #7B5FA8;
+      --zi-accent-hover: #6A4E96;
+      --zi-gold: #B397D9;
+      --zi-cream: #F5F2FA;
+      --zi-canvas: #FFFFFF;
+      --zi-soft: #FAF8FD;
+      --zi-muted-bg: #F3EFFA;
+      --zi-ink: #1E1136;
+      --zi-body: #3D2B5E;
+      --zi-muted: #6E5D8A;
+      --zi-subtle: #9A8CB3;
+      --zi-border: rgba(45, 27, 78, 0.08);
+      --zi-border-med: rgba(45, 27, 78, 0.15);
+      --zi-shadow: 0 20px 40px -20px rgba(45, 27, 78, 0.14), 0 4px 12px -4px rgba(45, 27, 78, 0.05);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .zi-heading {
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .zi-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zi-card {
+      background: var(--zi-canvas);
+      border: 1px solid var(--zi-border);
+      box-shadow: var(--zi-shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .zi-card:hover {
+      border-color: rgba(123, 95, 168, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .zi-hero-card {
+      background: rgba(61, 43, 94, 0.38);
+      border: 1px solid rgba(248, 245, 240, 0.08);
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.45);
+    }
+
+    .zi-nav-link {
+      position: relative;
+    }
+
+    .zi-nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #B397D9;
+      transition: width 0.25s ease;
+    }
+
+    .zi-nav-link:hover::after,
+    .zi-nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Surface Token Annotation Mode */
+    .show-tokens [data-token] {
+      position: relative;
+      outline: 1.5px dashed #7B5FA8;
+      outline-offset: -2px;
+    }
+
+    .show-tokens [data-token]::before {
+      content: attr(data-token);
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 30;
+      background: #1E1136;
+      color: #F5F2FA;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(179, 151, 217, 0.5);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Wireframe Viewer Chrome -->
+  <header class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)] px-4 sm:px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#2D1B4E] text-[#F5F2FA] font-bold text-xs shrink-0">0</span>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-[var(--foreground)] truncate">ZeroInvest v2 Wireframes</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">Deep Royal Purple Hero (#2D1B4E) + White Canvas (#FFFFFF)</div>
+        </div>
+      </div>
+
+      <!-- Screen Switcher Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5" aria-label="Wireframe screens">
+        <button data-screen="dashboard" class="screen-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[#2D1B4E] text-[#F5F2FA]">
+          1. Presence Dashboard
+        </button>
+        <button data-screen="comparison" class="screen-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85">
+          2. Asset Comparison
+        </button>
+        <button data-screen="discovery" class="screen-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85">
+          3. Discovery & Filters
+        </button>
+        <button data-screen="performance" class="screen-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85">
+          4. Performance Details
+        </button>
+      </nav>
+
+      <!-- Surface Token Overlay Toggle -->
+      <label class="inline-flex items-center gap-2 text-xs font-medium text-[var(--muted-foreground)] cursor-pointer select-none">
+        <input id="tokenToggle" type="checkbox" class="accent-[#7B5FA8] w-4 h-4 rounded cursor-pointer" />
+        <span>Show Surface Tokens</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- Quick Palette Legend Bar -->
+  <div class="bg-[var(--card)]/60 border-b border-[var(--border)] px-4 sm:px-6 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
+      <span class="font-semibold text-[var(--foreground)]">Surface Split:</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#2D1B4E] border border-black/15"></span>Hero: <code class="zi-mono">#2D1B4E</code></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#FFFFFF] border border-black/20"></span>Canvas / Cards: <code class="zi-mono">#FFFFFF</code></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#FAF8FD] border border-black/15"></span>Soft Tint / Tables: <code class="zi-mono">#FAF8FD</code></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#7B5FA8]"></span>Primary Accent: <code class="zi-mono">#7B5FA8</code></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#B397D9]"></span>Hero Accent: <code class="zi-mono">#B397D9</code></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#059669]"></span>Positive (Light): <code class="zi-mono">#059669</code></span>
+    </div>
+  </div>
+
+  <!-- Main Wireframe Stage -->
+  <main class="max-w-7xl mx-auto p-4 sm:p-6">
+    <div id="wireframeRoot" class="zi-preview rounded-[2rem] overflow-hidden border border-[var(--border)] shadow-xl bg-[#FFFFFF] text-[#1E1136]">
+
+      <!-- Shared ZeroInvest Sticky Header (Docked over Deep Royal Purple Hero) -->
+      <div data-token="Header: #2D1B4E/85" class="bg-[#2D1B4E] text-[#F5F2FA] border-b border-white/10 px-6 sm:px-12 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center text-sm font-bold">0</div>
+          <span class="text-xs font-bold uppercase tracking-[0.25em]">ZERO INVEST</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.2em] text-white/75">
+          <button data-nav="dashboard" class="zi-nav-link active text-white cursor-pointer">Presence</button>
+          <button data-nav="discovery" class="zi-nav-link hover:text-white cursor-pointer">Discovery</button>
+          <button data-nav="comparison" class="zi-nav-link hover:text-white cursor-pointer">Benchmarks</button>
+          <button data-nav="performance" class="zi-nav-link hover:text-white cursor-pointer">Performance</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-2 text-xs">
+            <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+            <span class="text-white/60">Vault:</span>
+            <span class="text-[#10B981] font-semibold">Synchronized</span>
+          </div>
+          <div class="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-xs font-semibold">DR</div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 1: PRESENCE DASHBOARD                                        -->
+      <!-- =================================================================== -->
+      <section id="screen-dashboard" class="screen-panel">
+        <!-- Deep Royal Purple Hero -->
+        <div data-token="Hero: #2D1B4E" class="bg-[#2D1B4E] text-[#F5F2FA] px-6 sm:px-12 pt-10 pb-14">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+            <div class="max-w-2xl">
+              <div class="text-xs font-bold uppercase tracking-[0.35em] text-[#B397D9] mb-3">PRESENCE OVERVIEW</div>
+              <h1 class="zi-heading text-3xl sm:text-5xl leading-[1.1] text-[#F5F2FA] mb-4">
+                Calm, intentional capital stewardship.
+              </h1>
+              <p class="text-sm sm:text-base text-[#F5F2FA]/70 leading-relaxed max-w-xl">
+                Your portfolio remains anchored in low-volatility preservation tiers while capturing asymmetric upside across institutional credit and sovereign sleeves.
+              </p>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <div class="w-28 h-[1px] bg-[#B397D9]/40 lg:ml-auto mb-3"></div>
+              <div class="text-xs uppercase tracking-[0.25em] text-[#F5F2FA]/50 mb-1">TOTAL LIQUID PRESENCE</div>
+              <div class="zi-mono text-3xl sm:text-4xl font-bold text-white">₹3,142,080</div>
+              <div class="zi-mono text-xs font-semibold text-[#10B981] mt-1">+25.7% FROM INCEPTION (₹2,500,000)</div>
+            </div>
+          </div>
+
+          <!-- Hero Featured Row: Capital Cycle + Market Status -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div data-token="Hero Card: rgba(61,43,94,0.38)" class="zi-hero-card lg:col-span-2 rounded-[2.25rem] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8">
+              <!-- Concentric Ring -->
+              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90">
+                  <circle cx="90" cy="90" r="80" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6" />
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#B397D9" stroke-width="6" stroke-dasharray="415" stroke-dashoffset="104" stroke-linecap="round" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="text-xs uppercase tracking-[0.2em] text-[#B397D9]">Net Surplus</span>
+                  <span class="zi-mono text-xl font-bold text-white mt-0.5">₹522,080</span>
+                  <span class="text-xs text-[#10B981] font-medium">Secured</span>
+                </div>
+              </div>
+              <!-- 4-metric footer -->
+              <div class="grid grid-cols-2 gap-5 w-full">
+                <div class="border-l border-white/10 pl-4">
+                  <div class="text-xs uppercase tracking-widest text-white/45">Original Basis</div>
+                  <div class="zi-mono text-lg font-bold text-white mt-1">₹2,500,000</div>
+                </div>
+                <div class="border-l border-white/10 pl-4">
+                  <div class="text-xs uppercase tracking-widest text-white/45">Inflation Adj.</div>
+                  <div class="zi-mono text-lg font-bold text-white mt-1">₹2,620,000</div>
+                </div>
+                <div class="border-l border-white/10 pl-4">
+                  <div class="text-xs uppercase tracking-widest text-white/45">Core Growth</div>
+                  <div class="zi-mono text-lg font-bold text-[#B397D9] mt-1">+₹642,080</div>
+                </div>
+                <div class="border-l border-white/10 pl-4">
+                  <div class="text-xs uppercase tracking-widest text-white/45">Yield Velocity</div>
+                  <div class="zi-mono text-lg font-bold text-[#10B981] mt-1">8.42% IRR</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accent Feature Card -->
+            <div data-token="Accent Card: #7B5FA8" class="bg-[#7B5FA8] hover:bg-[#8B6FB8] transition rounded-[2.25rem] p-7 flex flex-col justify-between text-white">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.25em] text-white/75 font-bold">MARKET STATUS</div>
+                  <div class="zi-heading text-2xl mt-2">Balanced</div>
+                </div>
+                <span class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-sm font-bold">⚡</span>
+              </div>
+              <p class="text-sm text-white/85 leading-relaxed my-4">
+                Zero drawdown alerts across your 4 active sleeves. Rebalancing window opens in 12 days.
+              </p>
+              <div class="flex items-center justify-between pt-3 border-t border-white/20">
+                <div class="flex -space-x-2">
+                  <span class="w-7 h-7 rounded-full bg-[#2D1B4E] border-2 border-[#7B5FA8]"></span>
+                  <span class="w-7 h-7 rounded-full bg-[#B397D9] border-2 border-[#7B5FA8]"></span>
+                  <span class="w-7 h-7 rounded-full bg-white border-2 border-[#7B5FA8]"></span>
+                </div>
+                <button class="px-4 py-1.5 rounded-full bg-white text-[#2D1B4E] text-xs font-bold uppercase tracking-wider cursor-pointer">View Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHITE CANVAS BODY (Dashboard Cards & Holdings) -->
+        <div data-token="Canvas: #FFFFFF" class="bg-[#FFFFFF] px-6 sm:px-12 py-12">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.35em] text-[#7B5FA8] mb-2">ACTIVE ALLOCATIONS</div>
+              <h2 class="zi-heading text-2xl sm:text-3xl text-[#1E1136]">Portfolio Sleeves on White Canvas</h2>
+            </div>
+            <button class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest border border-[#7B5FA8] text-[#7B5FA8] hover:bg-[#7B5FA8] hover:text-white transition cursor-pointer">
+              Expand Allocation Universe
+            </button>
+          </div>
+
+          <!-- 3 Instrument Cards on Crisp White -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7">
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[#2D1B4E]/10 text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Tier 1 Alpha</span>
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-[#7B5FA8] bg-[#7B5FA8]/20"></span>
+              </div>
+              <h3 class="zi-heading text-xl text-[#1E1136] mb-2">Sovereign Treasury Ladder</h3>
+              <p class="text-sm text-[#3D2B5E]/80 leading-relaxed mb-6">Short-duration sovereign bills structured for zero principal volatility and quarterly liquidity.</p>
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[#2D1B4E]/8">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Target IRR</div>
+                  <div class="zi-mono text-base font-bold text-[#059669] mt-0.5">5.40%</div>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Allocation</div>
+                  <div class="zi-mono text-base font-bold text-[#1E1136] mt-0.5">₹1,280,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7">
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[#2D1B4E]/10 text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Private Credit</span>
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-[#7B5FA8] bg-[#7B5FA8]/20"></span>
+              </div>
+              <h3 class="zi-heading text-xl text-[#1E1136] mb-2">Senior Secured Yield Pool</h3>
+              <p class="text-sm text-[#3D2B5E]/80 leading-relaxed mb-6">First-lien institutional credit facilities with collateralized downside protection.</p>
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[#2D1B4E]/8">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Target IRR</div>
+                  <div class="zi-mono text-base font-bold text-[#059669] mt-0.5">10.85%</div>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Allocation</div>
+                  <div class="zi-mono text-base font-bold text-[#1E1136] mt-0.5">₹1,120,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7">
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[#2D1B4E]/10 text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Debt Haven</span>
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-[#7B5FA8]/40"></span>
+              </div>
+              <h3 class="zi-heading text-xl text-[#1E1136] mb-2">Municipal Tax-Exempt Core</h3>
+              <p class="text-sm text-[#3D2B5E]/80 leading-relaxed mb-6">AAA-rated municipal notes engineered for high after-tax capital compounding.</p>
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[#2D1B4E]/8">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Target IRR</div>
+                  <div class="zi-mono text-base font-bold text-[#059669] mt-0.5">6.15%</div>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Allocation</div>
+                  <div class="zi-mono text-base font-bold text-[#1E1136] mt-0.5">₹742,080</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Lavender-White Concierge Callout -->
+          <div data-token="Soft Surface: #FAF8FD" class="rounded-[2rem] bg-[#FAF8FD] border border-[#2D1B4E]/8 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#7B5FA8]">ZERO PHILOSOPHY CHECK</div>
+              <div class="text-base font-bold text-[#1E1136] mt-1">Portfolio alignment score is 94/100 — zero speculative drift detected.</div>
+            </div>
+            <button data-nav="comparison" class="px-6 py-2.5 rounded-full bg-[#7B5FA8] hover:bg-[#6A4E96] text-white text-xs font-bold uppercase tracking-widest transition cursor-pointer">
+              Compare Benchmarks
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 2: ASSET COMPARISON (TABLE ON WHITE CANVAS)                  -->
+      <!-- =================================================================== -->
+      <section id="screen-comparison" class="screen-panel hidden">
+        <!-- Compact Deep Royal Purple Hero -->
+        <div data-token="Hero: #2D1B4E" class="bg-[#2D1B4E] text-[#F5F2FA] px-6 sm:px-12 py-10">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.35em] text-[#B397D9] mb-2">BENCHMARK MATRIX</div>
+              <h1 class="zi-heading text-3xl sm:text-4xl text-white">Side-by-Side Instrument Comparison</h1>
+              <p class="text-sm text-[#F5F2FA]/70 mt-2 max-w-xl">High-density comparison tables now sit on a crisp white canvas for effortless scanning of yields, drawdowns, and liquidity terms.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-4 py-2 rounded-full bg-white/10 text-xs font-semibold text-[#F5F2FA]">3 Instruments Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- White Canvas Comparison Table & Assessment Rings -->
+        <div data-token="Canvas: #FFFFFF" class="bg-[#FFFFFF] px-6 sm:px-12 py-12 space-y-10">
+          <!-- Comparison Matrix Shell -->
+          <div data-token="Table Shell: #FFFFFF + #FAF8FD thead" class="rounded-[2.25rem] border border-[#2D1B4E]/10 shadow-[0_20px_40px_-20px_rgba(45,27,78,0.12)] overflow-x-auto bg-[#FFFFFF]">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead class="bg-[#FAF8FD] border-b border-[#2D1B4E]/8">
+                <tr>
+                  <th class="p-5 text-xs font-bold uppercase tracking-[0.25em] text-[#6E5D8A]">Metric</th>
+                  <th class="p-5 bg-[#7B5FA8]/[0.06] border-x border-[#7B5FA8]/15">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#7B5FA8] text-white text-xs font-bold uppercase tracking-wider mb-1.5">Recommended</span>
+                        <div class="zi-heading text-base text-[#1E1136]">Senior Secured Yield</div>
+                      </div>
+                    </div>
+                  </th>
+                  <th class="p-5">
+                    <div class="text-xs uppercase tracking-wider text-[#6E5D8A] mb-1">Baseline</div>
+                    <div class="zi-heading text-base text-[#1E1136]">Sovereign Ladder</div>
+                  </th>
+                  <th class="p-5">
+                    <div class="border border-dashed border-[#2D1B4E]/20 rounded-2xl p-3 text-center text-xs font-semibold text-[#6E5D8A] hover:border-[#7B5FA8] hover:text-[#7B5FA8] cursor-pointer transition">
+                      + Add Instrument
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#2D1B4E]/8 text-sm">
+                <tr>
+                  <td class="p-5 font-medium text-[#6E5D8A]">Net Target IRR</td>
+                  <td class="p-5 zi-mono font-bold text-[#059669] bg-[#7B5FA8]/[0.06] border-x border-[#7B5FA8]/15">10.85%</td>
+                  <td class="p-5 zi-mono font-semibold text-[#1E1136]">5.40%</td>
+                  <td class="p-5 text-[#9A8CB3]">—</td>
+                </tr>
+                <tr>
+                  <td class="p-5 font-medium text-[#6E5D8A]">Max Historical Drawdown</td>
+                  <td class="p-5 zi-mono font-bold text-[#059669] bg-[#7B5FA8]/[0.06] border-x border-[#7B5FA8]/15">-1.20%</td>
+                  <td class="p-5 zi-mono font-semibold text-[#059669]">-0.40%</td>
+                  <td class="p-5 text-[#9A8CB3]">—</td>
+                </tr>
+                <tr>
+                  <td class="p-5 font-medium text-[#6E5D8A]">Liquidity Horizon</td>
+                  <td class="p-5 font-semibold text-[#1E1136] bg-[#7B5FA8]/[0.06] border-x border-[#7B5FA8]/15">Quarterly (T+5)</td>
+                  <td class="p-5 font-semibold text-[#1E1136]">Daily (T+1)</td>
+                  <td class="p-5 text-[#9A8CB3]">—</td>
+                </tr>
+                <tr>
+                  <td class="p-5 font-medium text-[#6E5D8A]">Tax Efficiency Tier</td>
+                  <td class="p-5 font-semibold text-[#1E1136] bg-[#7B5FA8]/[0.06] border-x border-[#7B5FA8]/15">Shielded Pass-Through</td>
+                  <td class="p-5 font-semibold text-[#1E1136]">State Tax Exempt</td>
+                  <td class="p-5 text-[#9A8CB3]">—</td>
+                </tr>
+                <tr>
+                  <td class="p-5 font-medium text-[#6E5D8A]">Action</td>
+                  <td class="p-5 bg-[#7B5FA8]/[0.06] border-x border-[#7B5FA8]/15">
+                    <button class="px-5 py-2 rounded-full bg-[#7B5FA8] hover:bg-[#6A4E96] text-white text-xs font-bold uppercase tracking-widest cursor-pointer transition">Adopt Sleeve</button>
+                  </td>
+                  <td class="p-5">
+                    <button class="px-5 py-2 rounded-full border border-[#2D1B4E]/20 text-[#3D2B5E] hover:border-[#7B5FA8] hover:text-[#7B5FA8] text-xs font-bold uppercase tracking-widest cursor-pointer transition">Analyze</button>
+                  </td>
+                  <td class="p-5"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Philosophy Match & Dual SVG Rings on White -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7 flex items-center gap-6">
+              <svg viewBox="0 0 100 100" class="w-24 h-24 shrink-0 -rotate-90">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(45,27,78,0.08)" stroke-width="8" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#7B5FA8" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="15" stroke-linecap="round" />
+                <text x="50" y="54" text-anchor="middle" transform="rotate(90 50 50)" fill="#1E1136" font-size="20" font-weight="800">94</text>
+              </svg>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#7B5FA8]">PHILOSOPHY MATCH</div>
+                <h3 class="zi-heading text-xl text-[#1E1136] mt-1">Senior Secured Yield</h3>
+                <p class="text-sm text-[#3D2B5E]/80 mt-1">Aligns with your capital preservation mandate and target quarterly cash-flow cadence.</p>
+              </div>
+            </div>
+
+            <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7 flex items-center gap-6">
+              <svg viewBox="0 0 100 100" class="w-24 h-24 shrink-0 -rotate-90">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(45,27,78,0.08)" stroke-width="8" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#B397D9" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="95" stroke-linecap="round" />
+                <text x="50" y="54" text-anchor="middle" transform="rotate(90 50 50)" fill="#1E1136" font-size="20" font-weight="800">62</text>
+              </svg>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#6E5D8A]">ALTERNATIVE BENCHMARK</div>
+                <h3 class="zi-heading text-xl text-[#1E1136] mt-1">Global Equity Index</h3>
+                <p class="text-sm text-[#3D2B5E]/80 mt-1">Higher long-term variance and deeper drawdown exposure than your target threshold.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 3: INVESTMENT DISCOVERY & FILTERS (WHITE WORKSPACE)          -->
+      <!-- =================================================================== -->
+      <section id="screen-discovery" class="screen-panel hidden">
+        <!-- Deep Royal Purple Hero Banner -->
+        <div data-token="Hero: #2D1B4E" class="bg-[#2D1B4E] text-[#F5F2FA] px-6 sm:px-12 py-10">
+          <div class="text-xs font-bold uppercase tracking-[0.35em] text-[#B397D9] mb-2">CURATED UNIVERSE</div>
+          <h1 class="zi-heading text-3xl sm:text-4xl text-white">Investment Discovery</h1>
+          <p class="text-sm text-[#F5F2FA]/70 mt-2 max-w-xl">Filter institutional sleeves with crisp light-mode controls, clear typography, and high-contrast risk indicators.</p>
+        </div>
+
+        <!-- White Canvas 2-Column Workspace -->
+        <div data-token="Canvas: #FFFFFF" class="bg-[#FFFFFF] px-6 sm:px-12 py-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
+          <!-- Sidebar Filters on Soft Tint -->
+          <aside data-token="Sidebar: #FAF8FD" class="lg:col-span-1 rounded-[2rem] bg-[#FAF8FD] border border-[#2D1B4E]/8 p-6 space-y-6 h-fit">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-[0.25em] text-[#6E5D8A] mb-2">Search Sleeves</label>
+              <input type="text" placeholder="Treasury, Credit, Muni..." class="w-full bg-white border border-[#2D1B4E]/15 rounded-2xl px-4 py-2.5 text-sm text-[#1E1136] placeholder:text-[#6E5D8A]/60 focus:outline-none focus:border-[#7B5FA8]" />
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#6E5D8A] mb-2.5">Asset Class</div>
+              <div class="space-y-1.5">
+                <button class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#7B5FA8] text-white text-xs font-semibold cursor-pointer">
+                  <span>All Instruments</span><span class="zi-mono">12</span>
+                </button>
+                <button class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-[#3D2B5E] hover:bg-[#F3EFFA] text-xs font-semibold cursor-pointer">
+                  <span>Tier 1 Alpha</span><span class="zi-mono text-[#6E5D8A]">5</span>
+                </button>
+                <button class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-[#3D2B5E] hover:bg-[#F3EFFA] text-xs font-semibold cursor-pointer">
+                  <span>Debt Haven</span><span class="zi-mono text-[#6E5D8A]">4</span>
+                </button>
+                <button class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-[#3D2B5E] hover:bg-[#F3EFFA] text-xs font-semibold cursor-pointer">
+                  <span>Tax-Exempt</span><span class="zi-mono text-[#6E5D8A]">3</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#6E5D8A] mb-2.5">Risk Guardrails</div>
+              <div class="space-y-2.5 text-xs text-[#3D2B5E]">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked class="accent-[#7B5FA8] w-4 h-4 rounded" />
+                  <span>Max Drawdown &lt; 3%</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked class="accent-[#7B5FA8] w-4 h-4 rounded" />
+                  <span>Quarterly Liquidity</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" class="accent-[#7B5FA8] w-4 h-4 rounded" />
+                  <span>Tax-Advantaged Only</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Discovery Cards Grid on White -->
+          <div class="lg:col-span-3 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex p-1 bg-[#F3EFFA] rounded-2xl">
+                <button class="px-4 py-1.5 rounded-xl bg-[#7B5FA8] text-white text-xs font-semibold cursor-pointer">All Assets</button>
+                <button class="px-4 py-1.5 rounded-xl text-[#3D2B5E] text-xs font-semibold cursor-pointer">Tier 1 Alpha</button>
+                <button class="px-4 py-1.5 rounded-xl text-[#3D2B5E] text-xs font-semibold cursor-pointer">Debt Haven</button>
+              </div>
+              <span class="text-xs text-[#6E5D8A]">Showing 4 of 12 verified sleeves</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[#2D1B4E]/10 text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Private Credit</span>
+                  <span class="text-xs font-bold text-[#059669] bg-[#059669]/10 px-2.5 py-0.5 rounded-full">94% Match</span>
+                </div>
+                <h3 class="zi-heading text-xl text-[#1E1136] mb-2">Infrastructure Debt Trust</h3>
+                <p class="text-sm text-[#3D2B5E]/80 mb-5">Contracted utility & energy receivables backed by investment-grade counterparties.</p>
+                <div class="flex items-center justify-between pt-4 border-t border-[#2D1B4E]/8 text-xs">
+                  <div><span class="text-[#6E5D8A]">Target IRR:</span> <strong class="zi-mono text-[#059669]">9.20%</strong></div>
+                  <div><span class="text-[#6E5D8A]">Risk:</span> <strong class="text-[#1E1136]">Low-Med</strong></div>
+                </div>
+              </div>
+
+              <div data-token="Card: #FFFFFF" class="zi-card rounded-[2rem] p-7">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[#2D1B4E]/10 text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Debt Haven</span>
+                  <span class="text-xs font-bold text-[#7B5FA8] bg-[#7B5FA8]/10 px-2.5 py-0.5 rounded-full">89% Match</span>
+                </div>
+                <h3 class="zi-heading text-xl text-[#1E1136] mb-2">Short-Term Sovereign Vault</h3>
+                <p class="text-sm text-[#3D2B5E]/80 mb-5">Auto-rolling 90-day treasury bills with instant liquidity and zero credit spread risk.</p>
+                <div class="flex items-center justify-between pt-4 border-t border-[#2D1B4E]/8 text-xs">
+                  <div><span class="text-[#6E5D8A]">Target IRR:</span> <strong class="zi-mono text-[#059669]">5.25%</strong></div>
+                  <div><span class="text-[#6E5D8A]">Risk:</span> <strong class="text-[#1E1136]">Minimal</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 4: PERFORMANCE DETAILS (CHARTS & TABLES ON WHITE)            -->
+      <!-- =================================================================== -->
+      <section id="screen-performance" class="screen-panel hidden">
+        <!-- Deep Royal Purple Hero -->
+        <div data-token="Hero: #2D1B4E" class="bg-[#2D1B4E] text-[#F5F2FA] px-6 sm:px-12 py-10">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.35em] text-[#B397D9] mb-2">PERFORMANCE ANALYTICS</div>
+              <h1 class="zi-heading text-3xl sm:text-4xl text-white">Capital Growth & Attribution</h1>
+            </div>
+            <div class="flex items-center gap-6">
+              <div>
+                <div class="text-xs uppercase tracking-widest text-white/50">Cumulative Return</div>
+                <div class="zi-mono text-2xl font-bold text-[#10B981]">+25.7%</div>
+              </div>
+              <div class="border-l border-white/15 pl-6">
+                <div class="text-xs uppercase tracking-widest text-white/50">Sharpe Ratio</div>
+                <div class="zi-mono text-2xl font-bold text-white">2.41</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- White Canvas Analytics -->
+        <div data-token="Canvas: #FFFFFF" class="bg-[#FFFFFF] px-6 sm:px-12 py-12 space-y-10">
+          <!-- Underline Tabs + Timeframe Segmented Control -->
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#2D1B4E]/10 pb-3">
+            <div class="flex items-center gap-6 text-xs font-bold uppercase tracking-[0.2em]">
+              <span class="text-[#7B5FA8] border-b-2 border-[#7B5FA8] pb-3 -mb-[13px]">Capital Growth</span>
+              <span class="text-[#6E5D8A] pb-3">Asset Contribution</span>
+              <span class="text-[#6E5D8A] pb-3">Tax Optimization</span>
+            </div>
+            <div class="inline-flex p-1 bg-[#F3EFFA] rounded-xl text-xs font-semibold">
+              <button class="px-3 py-1 rounded-lg text-[#6E5D8A] cursor-pointer">1Y</button>
+              <button class="px-3 py-1 rounded-lg text-[#6E5D8A] cursor-pointer">3Y</button>
+              <button class="px-3 py-1 rounded-lg bg-white text-[#1E1136] shadow-sm cursor-pointer">Inception</button>
+            </div>
+          </div>
+
+          <!-- Progressive Bar Chart Card on White -->
+          <div data-token="Chart Card: #FFFFFF" class="zi-card rounded-[2.25rem] p-7 sm:p-9">
+            <div class="flex items-center justify-between mb-8">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#7B5FA8]">COMPOUNDING TRAJECTORY</div>
+                <div class="zi-heading text-2xl text-[#1E1136] mt-1">₹2.50M → ₹3.14M</div>
+              </div>
+              <span class="zi-mono text-xs font-bold px-3 py-1 rounded-full bg-[#059669]/10 text-[#059669]">+₹642,080 Net Gain</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-3 sm:gap-5 items-end h-52 pt-6">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full rounded-t-lg bg-[#F3EFFA] h-[38%]"></div>
+                <span class="zi-mono text-xs text-[#6E5D8A]">Q1</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full rounded-t-lg bg-[#E4DAF5] h-[48%]"></div>
+                <span class="zi-mono text-xs text-[#6E5D8A]">Q2</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full rounded-t-lg bg-[#D2C0ED] h-[57%]"></div>
+                <span class="zi-mono text-xs text-[#6E5D8A]">Q3</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full rounded-t-lg bg-[#B397D9]/75 h-[66%]"></div>
+                <span class="zi-mono text-xs text-[#6E5D8A]">Q4</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full rounded-t-lg bg-[#9679C2] h-[77%]"></div>
+                <span class="zi-mono text-xs text-[#6E5D8A]">Q5</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full rounded-t-lg bg-[#7B5FA8]/85 h-[88%]"></div>
+                <span class="zi-mono text-xs text-[#6E5D8A]">Q6</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="zi-mono text-xs font-bold text-[#7B5FA8]">₹3.14M</span>
+                <div class="w-full rounded-t-lg bg-[#7B5FA8] h-[100%]"></div>
+                <span class="zi-mono text-xs font-bold text-[#1E1136]">Now</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Attribution Table on White -->
+          <div data-token="Table: #FFFFFF + #FAF8FD thead" class="rounded-[2rem] border border-[#2D1B4E]/10 overflow-x-auto bg-white">
+            <table class="w-full text-left border-collapse min-w-[560px] text-sm">
+              <thead class="bg-[#FAF8FD] border-b border-[#2D1B4E]/8 text-xs uppercase tracking-widest text-[#6E5D8A]">
+                <tr>
+                  <th class="p-4">Sleeve</th>
+                  <th class="p-4">Weight</th>
+                  <th class="p-4">Net Gain</th>
+                  <th class="p-4">Contribution</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#2D1B4E]/8">
+                <tr>
+                  <td class="p-4 font-bold text-[#1E1136]">Senior Secured Yield Pool</td>
+                  <td class="p-4 zi-mono text-[#3D2B5E]">35.6%</td>
+                  <td class="p-4 zi-mono font-bold text-[#059669]">+₹312,400</td>
+                  <td class="p-4 zi-mono text-[#1E1136]">+12.5%</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-bold text-[#1E1136]">Sovereign Treasury Ladder</td>
+                  <td class="p-4 zi-mono text-[#3D2B5E]">40.7%</td>
+                  <td class="p-4 zi-mono font-bold text-[#059669]">+₹204,180</td>
+                  <td class="p-4 zi-mono text-[#1E1136]">+8.2%</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-bold text-[#1E1136]">Municipal Tax-Exempt Core</td>
+                  <td class="p-4 zi-mono text-[#3D2B5E]">23.7%</td>
+                  <td class="p-4 zi-mono font-bold text-[#059669]">+₹125,500</td>
+                  <td class="p-4 zi-mono text-[#1E1136]">+5.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared Soft Lavender-White Footer -->
+      <footer data-token="Footer: #FAF8FD" class="bg-[#FAF8FD] border-t border-[#2D1B4E]/8 px-6 sm:px-12 py-10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#6E5D8A]">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-[#2D1B4E] text-white flex items-center justify-center font-bold">0</span>
+          <span class="font-bold uppercase tracking-[0.25em] text-[#1E1136]">ZERO INVEST</span>
+          <span class="hidden sm:inline">— Calm Wealth Architecture</span>
+        </div>
+        <button class="px-5 py-2 rounded-full border border-[#7B5FA8] text-[#7B5FA8] hover:bg-[#7B5FA8] hover:text-white font-bold uppercase tracking-widest transition cursor-pointer">
+          Concierge
+        </button>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.screen-tab');
+    const navBtns = document.querySelectorAll('[data-nav]');
+    const panels = document.querySelectorAll('.screen-panel');
+    const root = document.getElementById('wireframeRoot');
+    const tokenToggle = document.getElementById('tokenToggle');
+
+    function setScreen(name) {
+      panels.forEach(p => {
+        p.classList.toggle('hidden', p.id !== `screen-${name}`);
+      });
+      tabs.forEach(t => {
+        const active = t.dataset.screen === name;
+        t.classList.toggle('bg-[#2D1B4E]', active);
+        t.classList.toggle('text-[#F5F2FA]', active);
+        t.classList.toggle('bg-[var(--secondary)]', !active);
+        t.classList.toggle('text-[var(--secondary-foreground)]', !active);
+      });
+      navBtns.forEach(b => {
+        const active = b.dataset.nav === name;
+        b.classList.toggle('active', active);
+        b.classList.toggle('text-white', active);
+      });
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => setScreen(t.dataset.screen)));
+    navBtns.forEach(b => b.addEventListener('click', () => setScreen(b.dataset.nav)));
+    tokenToggle.addEventListener('change', (e) => {
+      root.classList.toggle('show-tokens', e.target.checked);
+    });
+  </script>
+</body>
+</html>

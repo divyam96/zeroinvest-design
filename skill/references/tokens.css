@@ -1,0 +1,212 @@
+/* ZeroInvest Design System v2 — Hybrid White Canvas + Deep Royal Purple Hero
+ * Upgraded for crisp readability in dashboards, tables, and comparisons
+ * while preserving Deep Royal Purple (#2D1B4E) for hero sections & brand anchors.
+ */
+
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&f[]=satoshi@300,400,500,700&f[]=azeret-mono@400,500,700&display=swap');
+
+:root {
+  /* =========================================================
+   * 1. BRAND & HERO PALETTE (Deep Royal Purple)
+   * ========================================================= */
+  --navy-base: #2D1B4E;        /* Deep Royal Purple — hero section backgrounds & dark brand anchors */
+  --slate-soft: #3D2B5E;       /* Deep Slate Purple — secondary surface on dark hero / primary body ink on white */
+  --burgundy: #7B5FA8;         /* Plum-Lavender — primary CTA fills, active filters, badges, chart peaks */
+  --burgundy-hover: #6A4E96;   /* Deeper Plum — hover state on white surfaces */
+  --burgundy-dark-hover: #8B6FB8; /* Lighter Plum — hover state on dark hero surfaces */
+  --gold: #B397D9;             /* Violet-Silver — hero eyebrows, dark-surface accents, slider thumbs */
+  --cream: #F5F2FA;            /* Soft Lavender-Cream — primary text on dark hero surfaces */
+
+  /* Signature Accent — reserved for the Zero Mark's secured core */
+  --champagne: #E9C98B;        /* Logo core dot on dark surfaces */
+  --champagne-deep: #B8893A;   /* Logo core dot on light surfaces */
+
+  /* =========================================================
+   * 2. LIGHT CANVAS & SURFACES (Dashboards, Tables, Comparisons)
+   * ========================================================= */
+  --bg-canvas: #FFFFFF;        /* Pure White — primary page background for dashboards, tables & comparisons */
+  --bg-surface-soft: #FAF8FD;  /* Soft Lavender-White — table headers, alternating rows, segmented tracks, footer */
+  --bg-surface-muted: #F3EFFA; /* Light Lavender Tint — hover fills, input fills, inactive pills */
+  --bg-card: #FFFFFF;          /* Elevated white card surface */
+  --bg-card-highlight: rgba(123, 95, 168, 0.06); /* Recommended comparison column & callout tint */
+
+  /* Sticky Header (Light mode default & Hero overlay variant) */
+  --surface-header-light: rgba(255, 255, 255, 0.85);
+  --surface-header-dark: rgba(45, 27, 78, 0.85);
+
+  /* =========================================================
+   * 3. TEXT HIERARCHY
+   * ========================================================= */
+  /* On White / Light Surfaces */
+  --text-primary: #1E1136;     /* Deep Royal Ink — headings, KPI values, table primary cells */
+  --text-body: #3D2B5E;        /* Deep Slate Purple — body copy & descriptions */
+  --text-muted: #6E5D8A;       /* Muted Plum-Gray — secondary metadata, table headers, placeholders */
+  --text-subtle: #9A8CB3;      /* Soft Lavender-Gray — micro labels, axis ticks */
+  --text-eyebrow-light: #7B5FA8; /* Accessible Plum-Lavender eyebrow on white */
+
+  /* On Deep Royal Purple Hero Surfaces */
+  --text-on-dark: #F5F2FA;
+  --text-on-dark-muted: rgba(245, 242, 250, 0.72);
+  --text-on-dark-subtle: rgba(245, 242, 250, 0.48);
+
+  /* =========================================================
+   * 4. BORDERS & DIVIDERS
+   * ========================================================= */
+  --border-light-subtle: rgba(45, 27, 78, 0.08);  /* Hairline card & table row dividers on white */
+  --border-light-medium: rgba(45, 27, 78, 0.15);  /* Inputs, outlined buttons, checkboxes */
+  --border-light-accent: rgba(123, 95, 168, 0.35);/* Card hover border on white */
+  --border-dark-subtle: rgba(248, 245, 240, 0.08);/* Dividers inside #2D1B4E hero sections */
+  --border-dark-accent: rgba(179, 151, 217, 0.35);/* Accent borders inside #2D1B4E hero sections */
+
+  /* =========================================================
+   * 5. SEMANTIC STATUS COLORS
+   * ========================================================= */
+  --status-positive-light: #047857; /* emerald-700 — small text on white (AA) */
+  --status-positive-bold: #059669;  /* emerald-600 — large/bold figures on white */
+  --status-positive-bg: rgba(16, 185, 129, 0.10);
+  --status-positive-dark: #10B981;  /* emerald-500 — crisp on #2D1B4E */
+  --status-warning-light: #B45309;  /* amber-700 — text on white (AA) */
+  --status-negative-light: #E11D48; /* rose-600 */
+
+  /* =========================================================
+   * 6. TYPOGRAPHY, RADII & SHADOWS
+   * ========================================================= */
+  --font-heading: 'Cabinet Grotesk', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+  --font-mono: 'Azeret Mono', 'JetBrains Mono', monospace;
+
+  --shadow-zen-light: 0 20px 40px -20px rgba(45, 27, 78, 0.12), 0 4px 12px -4px rgba(45, 27, 78, 0.04);
+  --shadow-zen-dark: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+
+  --radius-hero: 3rem;        /* 48px */
+  --radius-card: 2.5rem;      /* 40px */
+  --radius-callout: 2rem;     /* 32px */
+  --radius-input: 1rem;       /* 16px */
+  --radius-control: 0.75rem;  /* 12px */
+  --radius-bar: 0.5rem;       /* 8px */
+  --radius-checkbox: 0.375rem;/* 6px */
+  --radius-pill: 9999px;
+}
+
+/* =========================================================
+ * BASE DOCUMENT (White-First Canvas)
+ * ========================================================= */
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.03em;
+}
+
+.mono-data {
+  font-family: var(--font-mono);
+}
+
+/* =========================================================
+ * HERO SECTION (Deep Royal Purple Anchor)
+ * ========================================================= */
+.hero-section {
+  background-color: var(--navy-base);
+  color: var(--text-on-dark);
+}
+
+.hero-section .eyebrow {
+  color: var(--gold);
+}
+
+.hero-section .hero-subtitle {
+  color: var(--text-on-dark-muted);
+}
+
+.hero-section .data-card {
+  background: rgba(61, 43, 94, 0.35);
+  border: 1px solid var(--border-dark-subtle);
+  box-shadow: var(--shadow-zen-dark);
+  color: var(--text-on-dark);
+}
+
+/* =========================================================
+ * LIGHT SURFACE CARDS, TABLES & DIVIDERS
+ * ========================================================= */
+.zen-shadow {
+  box-shadow: var(--shadow-zen-light);
+}
+
+.zen-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-light-medium), transparent);
+}
+
+.data-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light-subtle);
+  box-shadow: var(--shadow-zen-light);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.data-card:hover {
+  border-color: var(--border-light-accent);
+  transform: translateY(-2px);
+}
+
+.card-layered {
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-light-subtle);
+}
+
+.comparison-table-shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light-subtle);
+  border-radius: var(--radius-hero);
+  box-shadow: var(--shadow-zen-light);
+  overflow: hidden;
+}
+
+.comparison-table-shell thead {
+  background: var(--bg-surface-soft);
+}
+
+.comparison-table-shell tbody tr {
+  border-top: 1px solid var(--border-light-subtle);
+}
+
+.comparison-table-col-highlight {
+  background: var(--bg-card-highlight);
+}
+
+/* =========================================================
+ * NAVIGATION & TABS
+ * ========================================================= */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--burgundy);
+  transition: width 0.3s ease;
+}
+
+.hero-section .nav-link::after {
+  background-color: var(--gold);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.tab-active {
+  color: var(--burgundy);
+  border-bottom: 2px solid var(--burgundy);
+}

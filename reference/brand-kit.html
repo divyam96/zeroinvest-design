@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZeroInvest — Brand Identity Kit</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  .kit {
+    --hero:#2D1B4E; --slate:#3D2B5E; --accent:#7B5FA8; --accent-h:#6A4E96; --gold:#B397D9; --cream:#F5F2FA;
+    --canvas:#FFFFFF; --soft:#FAF8FD; --mutedbg:#F3EFFA; --ink:#1E1136; --body:#3D2B5E; --muted:#6E5D8A; --subtle:#9A8CB3;
+    font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .kit h1, .kit h2, .kit h3, .kit .display { font-family: "Cabinet Grotesk", -apple-system, "Segoe UI", sans-serif; letter-spacing:-0.03em; font-weight:800; }
+  .kit .mono { font-family: "Azeret Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .eyebrow { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.35em; }
+  .card { background:#fff; border:1px solid rgba(45,27,78,.08); box-shadow:0 20px 40px -20px rgba(45,27,78,.14),0 4px 12px -4px rgba(45,27,78,.05); }
+  .zen-line { height:1px; background:linear-gradient(to right,transparent,rgba(45,27,78,.18),transparent); }
+  .zen-line-dark { height:1px; background:linear-gradient(to right,transparent,rgba(248,245,240,.2),transparent); }
+  .swatch { cursor:pointer; transition:transform .2s ease; }
+  .swatch:hover { transform:translateY(-3px); }
+  .toc a.active { background:#2D1B4E; color:#F5F2FA; }
+  .checker { background-image: linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%); background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+  #toast { transition: opacity .25s ease, transform .25s ease; }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+<!-- Section nav -->
+<header class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)] px-4 sm:px-6 py-2.5">
+  <div class="max-w-6xl mx-auto flex items-center gap-4">
+    <div class="flex items-center gap-2 shrink-0">
+      <span data-logo="mark" data-variant="dark" data-size="28"></span>
+      <span class="text-sm font-bold text-[var(--foreground)] hidden sm:inline">Brand Kit</span>
+    </div>
+    <nav class="toc flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs font-semibold">
+      <a href="#foundation" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Foundation</a>
+      <a href="#logo" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Logo</a>
+      <a href="#color" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Color</a>
+      <a href="#type" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Typography</a>
+      <a href="#voice" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Voice</a>
+      <a href="#elements" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Elements</a>
+      <a href="#ui" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">UI</a>
+      <a href="#applications" class="px-3 py-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Applications</a>
+    </nav>
+  </div>
+</header>
+
+<main class="kit max-w-6xl mx-auto p-4 sm:p-6 space-y-8">
+
+  <!-- ============ COVER ============ -->
+  <section class="rounded-[2.5rem] overflow-hidden bg-[#2D1B4E] text-[#F5F2FA] relative">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#7B5FA8]/25 blur-3xl"></div>
+    <div class="relative px-6 sm:px-14 py-14 sm:py-20 grid lg:grid-cols-5 gap-10 items-center">
+      <div class="lg:col-span-3">
+        <div class="eyebrow text-[#B397D9] mb-5">Brand Identity Kit · v2.0 · 2026</div>
+        <div class="mb-8" data-logo="lockup" data-variant="dark" data-size="64"></div>
+        <h1 class="text-4xl sm:text-6xl leading-[1.05] mb-5">Calm wealth.<br/>Zero compromise.</h1>
+        <p class="text-base sm:text-lg text-[#F5F2FA]/70 leading-relaxed max-w-xl font-light">
+          The complete guide to how ZeroInvest looks, sounds, and feels — from our mark and palette to the way we speak about capital.
+        </p>
+      </div>
+      <div class="lg:col-span-2 flex justify-center">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="#F5F2FA" stroke-width="14" stroke-linecap="round" stroke-dasharray="292 390" transform="rotate(-90 100 100)"/>
+            <circle cx="56.2" cy="56.2" r="8.5" fill="#E9C98B"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="eyebrow text-[#B397D9] text-[11px]">The Mark</span>
+            <span class="display text-5xl text-white">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="relative grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 text-xs">
+      <div class="px-6 sm:px-14 py-5 border-r border-white/10"><div class="text-white/45 uppercase tracking-widest mb-1">Primary</div><div class="mono text-white">#2D1B4E</div></div>
+      <div class="px-6 py-5 sm:border-r border-white/10"><div class="text-white/45 uppercase tracking-widest mb-1">Canvas</div><div class="mono text-white">#FFFFFF</div></div>
+      <div class="px-6 sm:px-6 py-5 border-r border-white/10 border-t sm:border-t-0"><div class="text-white/45 uppercase tracking-widest mb-1">Accent</div><div class="mono text-white">#7B5FA8</div></div>
+      <div class="px-6 py-5 border-t sm:border-t-0 border-white/10"><div class="text-white/45 uppercase tracking-widest mb-1">Highlight</div><div class="mono text-white">#B397D9</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 01 FOUNDATION ============ -->
+  <section id="foundation" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">01 — Brand Foundation</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-10">Why we exist</h2>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="rounded-[2rem] bg-[#2D1B4E] text-[#F5F2FA] p-7">
+        <div class="eyebrow text-[#B397D9] mb-3">Mission</div>
+        <p class="text-lg leading-snug font-medium">Help people grow wealth with zero unnecessary risk, zero hidden cost, and zero noise.</p>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-7">
+        <div class="eyebrow text-[#7B5FA8] mb-3">Vision</div>
+        <p class="text-lg leading-snug font-medium text-[#1E1136]">A world where investing feels as calm and certain as saving — and far more rewarding.</p>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-7">
+        <div class="eyebrow text-[#7B5FA8] mb-3">Positioning</div>
+        <p class="text-lg leading-snug font-medium text-[#1E1136]">Institutional-grade preservation strategies, presented with the clarity of a private concierge.</p>
+      </div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-5">Core Values</div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+      <div class="card rounded-[2rem] p-6"><div class="display text-3xl text-[#7B5FA8] mb-3">01</div><h3 class="text-lg text-[#1E1136] mb-1.5">Preservation first</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">Protecting capital is the starting point of every decision, not an afterthought.</p></div>
+      <div class="card rounded-[2rem] p-6"><div class="display text-3xl text-[#7B5FA8] mb-3">02</div><h3 class="text-lg text-[#1E1136] mb-1.5">Radical clarity</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">Every fee, risk, and number is visible. If it can't be explained simply, we don't offer it.</p></div>
+      <div class="card rounded-[2rem] p-6"><div class="display text-3xl text-[#7B5FA8] mb-3">03</div><h3 class="text-lg text-[#1E1136] mb-1.5">Quiet confidence</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">We don't chase hype. We earn trust through consistency and calm, measured action.</p></div>
+      <div class="card rounded-[2rem] p-6"><div class="display text-3xl text-[#7B5FA8] mb-3">04</div><h3 class="text-lg text-[#1E1136] mb-1.5">Intentional growth</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">Compounding is deliberate. Growth comes from patience and discipline, not speculation.</p></div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-5">Brand Personality</div>
+    <div class="space-y-4 max-w-3xl">
+      <div class="grid grid-cols-[110px_1fr_110px] items-center gap-4 text-sm"><span class="text-right text-[#6E5D8A]">Playful</span><div class="h-1.5 rounded-full bg-[#F3EFFA] relative"><span class="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#7B5FA8] border-2 border-white shadow" style="left:78%"></span></div><span class="font-semibold text-[#1E1136]">Composed</span></div>
+      <div class="grid grid-cols-[110px_1fr_110px] items-center gap-4 text-sm"><span class="text-right text-[#6E5D8A]">Loud</span><div class="h-1.5 rounded-full bg-[#F3EFFA] relative"><span class="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#7B5FA8] border-2 border-white shadow" style="left:85%"></span></div><span class="font-semibold text-[#1E1136]">Quiet</span></div>
+      <div class="grid grid-cols-[110px_1fr_110px] items-center gap-4 text-sm"><span class="text-right font-semibold text-[#1E1136]">Premium</span><div class="h-1.5 rounded-full bg-[#F3EFFA] relative"><span class="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#7B5FA8] border-2 border-white shadow" style="left:25%"></span></div><span class="text-[#6E5D8A]">Mass-market</span></div>
+      <div class="grid grid-cols-[110px_1fr_110px] items-center gap-4 text-sm"><span class="text-right text-[#6E5D8A]">Traditional</span><div class="h-1.5 rounded-full bg-[#F3EFFA] relative"><span class="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#7B5FA8] border-2 border-white shadow" style="left:62%"></span></div><span class="font-semibold text-[#1E1136]">Modern</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 02 LOGO ============ -->
+  <section id="logo" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">02 — Logo System</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-4">The Zero Mark</h2>
+    <p class="text-[#3D2B5E]/80 max-w-2xl mb-10 leading-relaxed">
+      A three-quarter ring forms the "0". The missing quadrant holds a single champagne dot — the <strong class="text-[#1E1136]">secured core</strong>, the one warm note in a cool palette. It signals growth that is always protected: the cycle keeps moving, but the principal never leaves.
+    </p>
+
+    <!-- Construction -->
+    <div class="grid lg:grid-cols-2 gap-6 mb-10">
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-8 flex items-center justify-center">
+        <svg viewBox="0 0 240 240" class="w-full max-w-[260px]">
+          <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="rgba(45,27,78,.07)" stroke-width="1"/></pattern></defs>
+          <rect width="240" height="240" fill="url(#grid)"/>
+          <line x1="120" y1="0" x2="120" y2="240" stroke="#B397D9" stroke-dasharray="3 4"/>
+          <line x1="0" y1="120" x2="240" y2="120" stroke="#B397D9" stroke-dasharray="3 4"/>
+          <line x1="20" y1="20" x2="220" y2="220" stroke="#B397D9" stroke-dasharray="3 4" opacity=".6"/>
+                    <circle cx="120" cy="120" r="70" fill="none" stroke="#2D1B4E" stroke-width="25" stroke-linecap="round" stroke-dasharray="330 440" transform="rotate(-90 120 120)"/>
+          <circle cx="70.5" cy="70.5" r="14" fill="#B8893A"/>
+          <text x="128" y="18" font-size="11" fill="#6E5D8A" font-family="monospace">270° arc</text>
+          <text x="196" y="128" font-size="11" fill="#6E5D8A" font-family="monospace">r = 1x</text>
+          <text x="20" y="62" font-size="11" fill="#6E5D8A" font-family="monospace">45°</text>
+        </svg>
+      </div>
+      <div class="space-y-4">
+        <div class="card rounded-[1.5rem] p-5 flex gap-4"><span class="mono text-sm font-bold text-[#7B5FA8]">A</span><div><div class="font-bold text-[#1E1136] text-sm">Growth Arc (270°)</div><p class="text-sm text-[#3D2B5E]/80">Thick rounded stroke, 0.36 × ring radius, starting at 12 o'clock. Royal <span class="mono">#2D1B4E</span> on light, Cream <span class="mono">#F5F2FA</span> on dark — never purple on purple.</p></div></div>
+        <div class="card rounded-[1.5rem] p-5 flex gap-4"><span class="mono text-sm font-bold text-[#7B5FA8]">B</span><div><div class="font-bold text-[#1E1136] text-sm">Secured Core</div><p class="text-sm text-[#3D2B5E]/80">Solid dot at 45° in the open quadrant. Champagne <span class="mono">#E9C98B</span> on dark, Deep Champagne <span class="mono">#B8893A</span> on light.</p></div></div>
+        <div class="card rounded-[1.5rem] p-5 flex gap-4"><span class="mono text-sm font-bold text-[#7B5FA8]">C</span><div><div class="font-bold text-[#1E1136] text-sm">Contrast Rule</div><p class="text-sm text-[#3D2B5E]/80">The arc is always the opposite tone of the background. Champagne is reserved for the core — don't use it for the arc or wordmark.</p></div></div>
+        <div class="card rounded-[1.5rem] p-5 flex gap-4"><span class="mono text-sm font-bold text-[#7B5FA8]">D</span><div><div class="font-bold text-[#1E1136] text-sm">Wordmark</div><p class="text-sm text-[#3D2B5E]/80"><strong>ZERO</strong> in ExtraBold + <span class="font-light">INVEST</span> in Light, both tracked +0.22em, all caps.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Lockups -->
+    <div class="eyebrow text-[#6E5D8A] mb-5">Lockups & Color Variants</div>
+    <div class="grid sm:grid-cols-2 gap-5 mb-10">
+      <div class="rounded-[2rem] bg-[#2D1B4E] h-44 flex items-center justify-center relative"><span data-logo="lockup" data-variant="dark" data-size="44"></span><span class="absolute bottom-3 left-5 text-[11px] mono text-white/50">Primary · on Deep Royal Purple</span></div>
+      <div class="rounded-[2rem] bg-white border border-[rgba(45,27,78,.1)] h-44 flex items-center justify-center relative"><span data-logo="lockup" data-variant="light" data-size="44"></span><span class="absolute bottom-3 left-5 text-[11px] mono text-[#6E5D8A]">Primary · on White</span></div>
+      <div class="rounded-[2rem] bg-[#7B5FA8] h-44 flex items-center justify-center relative"><span data-logo="lockup" data-variant="mono-white" data-size="44"></span><span class="absolute bottom-3 left-5 text-[11px] mono text-white/70">Mono White · on Accent</span></div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] h-44 flex items-center justify-center relative"><span data-logo="stacked" data-variant="light" data-size="52"></span><span class="absolute bottom-3 left-5 text-[11px] mono text-[#6E5D8A]">Stacked · Soft Surface</span></div>
+    </div>
+
+    <!-- Mark sizes + clearspace -->
+    <div class="grid lg:grid-cols-2 gap-6 mb-10">
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-7">
+        <div class="eyebrow text-[#6E5D8A] mb-5">Clear Space</div>
+        <div class="flex items-center justify-center py-4">
+          <div class="relative p-8 border-2 border-dashed border-[#B397D9] rounded-xl">
+            <span data-logo="lockup" data-variant="light" data-size="40"></span>
+            <span class="absolute -top-0.5 left-1/2 -translate-x-1/2 text-[11px] mono text-[#7B5FA8] bg-[#FAF8FD] px-1">x</span>
+            <span class="absolute top-1/2 -left-0.5 -translate-y-1/2 text-[11px] mono text-[#7B5FA8] bg-[#FAF8FD] px-0.5">x</span>
+          </div>
+        </div>
+        <p class="text-sm text-[#3D2B5E]/80 mt-3">Keep clear space equal to <strong>x</strong> = the diameter of the Secured Core × 2 on all sides.</p>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-7">
+        <div class="eyebrow text-[#6E5D8A] mb-5">Minimum Sizes</div>
+        <div class="flex items-end gap-8 py-4 justify-center">
+          <div class="text-center"><span data-logo="mark" data-variant="light" data-size="64"></span><div class="mono text-[11px] text-[#6E5D8A] mt-2">64px</div></div>
+          <div class="text-center"><span data-logo="mark" data-variant="light" data-size="32"></span><div class="mono text-[11px] text-[#6E5D8A] mt-2">32px</div></div>
+          <div class="text-center"><span data-logo="mark" data-variant="light" data-size="16" data-nohorizon="1"></span><div class="mono text-[11px] text-[#6E5D8A] mt-2">16px min</div></div>
+        </div>
+        <p class="text-sm text-[#3D2B5E]/80 mt-3">Lockup minimum: <strong>120px</strong> wide digital / <strong>30mm</strong> print. Mark minimum: <strong>16px</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Misuse -->
+    <div class="eyebrow text-[#6E5D8A] mb-5">Logo Misuse</div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="rounded-[1.5rem] border border-[rgba(45,27,78,.08)] overflow-hidden"><div class="h-28 bg-white flex items-center justify-center"><span style="transform:scaleX(1.5);display:inline-block" data-logo="mark" data-variant="light" data-size="40"></span></div><div class="px-4 py-2.5 text-xs font-semibold text-[#E11D48] bg-[#E11D48]/5">✕ Don't stretch or distort</div></div>
+      <div class="rounded-[1.5rem] border border-[rgba(45,27,78,.08)] overflow-hidden"><div class="h-28 bg-white flex items-center justify-center"><span style="filter:hue-rotate(150deg) saturate(2)" data-logo="mark" data-variant="light" data-size="40"></span></div><div class="px-4 py-2.5 text-xs font-semibold text-[#E11D48] bg-[#E11D48]/5">✕ Don't recolor off-palette</div></div>
+      <div class="rounded-[1.5rem] border border-[rgba(45,27,78,.08)] overflow-hidden"><div class="h-28 bg-white flex items-center justify-center"><span style="transform:rotate(90deg);display:inline-block" data-logo="mark" data-variant="light" data-size="40"></span></div><div class="px-4 py-2.5 text-xs font-semibold text-[#E11D48] bg-[#E11D48]/5">✕ Don't rotate the mark</div></div>
+      <div class="rounded-[1.5rem] border border-[rgba(45,27,78,.08)] overflow-hidden"><div class="h-28 bg-[#B397D9] flex items-center justify-center"><span data-logo="mark" data-variant="mono-white" data-size="40"></span></div><div class="px-4 py-2.5 text-xs font-semibold text-[#E11D48] bg-[#E11D48]/5">✕ Don't use on low contrast</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 COLOR ============ -->
+  <section id="color" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">03 — Color</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-4">White canvas, royal anchors</h2>
+    <p class="text-[#3D2B5E]/80 max-w-2xl mb-8 leading-relaxed">Deep Royal Purple owns hero moments and brand anchors. White carries the work — dashboards, tables, and comparisons. Click any swatch to copy its hex.</p>
+
+    <!-- Ratio bar -->
+    <div class="eyebrow text-[#6E5D8A] mb-3">Usage Ratio</div>
+    <div class="flex h-16 rounded-2xl overflow-hidden border border-[rgba(45,27,78,.1)] mb-2 text-xs font-bold">
+      <div class="bg-white flex items-center px-4 text-[#1E1136]" style="width:55%">White 55%</div>
+      <div class="bg-[#FAF8FD] flex items-center px-3 text-[#6E5D8A] border-l border-[rgba(45,27,78,.06)]" style="width:10%">Soft 10%</div>
+      <div class="bg-[#2D1B4E] flex items-center px-4 text-white" style="width:25%">Royal 25%</div>
+      <div class="bg-[#7B5FA8] flex items-center justify-center text-white" style="width:7%">7%</div>
+      <div class="bg-[#B397D9]" style="width:3%"></div>
+    </div>
+    <p class="text-xs text-[#6E5D8A] mb-10">White + Soft for content surfaces · Royal for heroes & anchors · Plum for actions · Violet-Silver as a rare highlight · Champagne only in the logo core.</p>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Primary</div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="swatch rounded-[1.5rem] overflow-hidden card" data-hex="#2D1B4E"><div class="h-28 bg-[#2D1B4E]"></div><div class="p-4"><div class="font-bold text-sm text-[#1E1136]">Deep Royal Purple</div><div class="mono text-xs text-[#6E5D8A] mt-1">#2D1B4E · RGB 45 27 78</div><div class="text-xs text-[#9A8CB3] mt-1">Heroes, header, anchors</div></div></div>
+      <div class="swatch rounded-[1.5rem] overflow-hidden card" data-hex="#FFFFFF"><div class="h-28 bg-white border-b border-[rgba(45,27,78,.08)]"></div><div class="p-4"><div class="font-bold text-sm text-[#1E1136]">Canvas White</div><div class="mono text-xs text-[#6E5D8A] mt-1">#FFFFFF · RGB 255 255 255</div><div class="text-xs text-[#9A8CB3] mt-1">Dashboards, tables, cards</div></div></div>
+      <div class="swatch rounded-[1.5rem] overflow-hidden card" data-hex="#7B5FA8"><div class="h-28 bg-[#7B5FA8]"></div><div class="p-4"><div class="font-bold text-sm text-[#1E1136]">Plum Lavender</div><div class="mono text-xs text-[#6E5D8A] mt-1">#7B5FA8 · RGB 123 95 168</div><div class="text-xs text-[#9A8CB3] mt-1">CTAs, active states</div></div></div>
+      <div class="swatch rounded-[1.5rem] overflow-hidden card" data-hex="#B397D9"><div class="h-28 bg-[#B397D9]"></div><div class="p-4"><div class="font-bold text-sm text-[#1E1136]">Violet Silver</div><div class="mono text-xs text-[#6E5D8A] mt-1">#B397D9 · RGB 179 151 217</div><div class="text-xs text-[#9A8CB3] mt-1">Highlights on dark</div></div></div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Signature Accent · Logo Core Only</div>
+    <div class="grid grid-cols-2 gap-4 mb-8 max-w-xl">
+      <div class="swatch rounded-[1.5rem] overflow-hidden card" data-hex="#E9C98B"><div class="h-20 bg-[#2D1B4E] flex items-center justify-center"><span class="w-10 h-10 rounded-full bg-[#E9C98B]"></span></div><div class="p-4"><div class="font-bold text-sm text-[#1E1136]">Champagne</div><div class="mono text-xs text-[#6E5D8A] mt-1">#E9C98B · on dark</div></div></div>
+      <div class="swatch rounded-[1.5rem] overflow-hidden card" data-hex="#B8893A"><div class="h-20 bg-white border-b border-[rgba(45,27,78,.08)] flex items-center justify-center"><span class="w-10 h-10 rounded-full bg-[#B8893A]"></span></div><div class="p-4"><div class="font-bold text-sm text-[#1E1136]">Deep Champagne</div><div class="mono text-xs text-[#6E5D8A] mt-1">#B8893A · on light</div></div></div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Neutrals & Ink</div>
+    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-8">
+      <div class="swatch" data-hex="#1E1136"><div class="h-16 rounded-xl bg-[#1E1136]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Ink</div><div class="mono text-[11px] text-[#6E5D8A]">#1E1136</div></div>
+      <div class="swatch" data-hex="#3D2B5E"><div class="h-16 rounded-xl bg-[#3D2B5E]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Slate</div><div class="mono text-[11px] text-[#6E5D8A]">#3D2B5E</div></div>
+      <div class="swatch" data-hex="#6E5D8A"><div class="h-16 rounded-xl bg-[#6E5D8A]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Muted</div><div class="mono text-[11px] text-[#6E5D8A]">#6E5D8A</div></div>
+      <div class="swatch" data-hex="#9A8CB3"><div class="h-16 rounded-xl bg-[#9A8CB3]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Subtle</div><div class="mono text-[11px] text-[#6E5D8A]">#9A8CB3</div></div>
+      <div class="swatch" data-hex="#E4DAF5"><div class="h-16 rounded-xl bg-[#E4DAF5]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Lilac</div><div class="mono text-[11px] text-[#6E5D8A]">#E4DAF5</div></div>
+      <div class="swatch" data-hex="#F3EFFA"><div class="h-16 rounded-xl bg-[#F3EFFA]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Mist</div><div class="mono text-[11px] text-[#6E5D8A]">#F3EFFA</div></div>
+      <div class="swatch" data-hex="#F5F2FA"><div class="h-16 rounded-xl bg-[#F5F2FA] border border-[rgba(45,27,78,.08)]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Cream</div><div class="mono text-[11px] text-[#6E5D8A]">#F5F2FA</div></div>
+      <div class="swatch" data-hex="#FAF8FD"><div class="h-16 rounded-xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)]"></div><div class="text-xs font-semibold mt-2 text-[#1E1136]">Soft</div><div class="mono text-[11px] text-[#6E5D8A]">#FAF8FD</div></div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Semantic</div>
+    <div class="grid grid-cols-3 gap-3 mb-10">
+      <div class="swatch rounded-xl p-4 bg-[#059669]/10 border border-[#059669]/20" data-hex="#059669"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#059669]"></span><span class="text-sm font-bold text-[#059669]">Positive</span></div><div class="mono text-[11px] text-[#3D2B5E] mt-1">#059669 / dark #10B981</div></div>
+      <div class="swatch rounded-xl p-4 bg-[#D97706]/10 border border-[#D97706]/20" data-hex="#D97706"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#D97706]"></span><span class="text-sm font-bold text-[#B45309]">Caution</span></div><div class="mono text-[11px] text-[#3D2B5E] mt-1">#D97706 / dark #F59E0B</div></div>
+      <div class="swatch rounded-xl p-4 bg-[#E11D48]/10 border border-[#E11D48]/20" data-hex="#E11D48"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#E11D48]"></span><span class="text-sm font-bold text-[#E11D48]">Negative</span></div><div class="mono text-[11px] text-[#3D2B5E] mt-1">#E11D48 / dark #F43F5E</div></div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Approved Pairings</div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-2xl p-5 bg-[#2D1B4E]"><div class="display text-2xl text-[#F5F2FA]">Aa</div><div class="text-xs text-[#F5F2FA]/70 mt-1">Cream on Royal</div><div class="mono text-[11px] text-[#10B981] mt-2">13.8 : 1 · AAA</div></div>
+      <div class="rounded-2xl p-5 bg-white border border-[rgba(45,27,78,.1)]"><div class="display text-2xl text-[#1E1136]">Aa</div><div class="text-xs text-[#6E5D8A] mt-1">Ink on White</div><div class="mono text-[11px] text-[#059669] mt-2">17.7 : 1 · AAA</div></div>
+      <div class="rounded-2xl p-5 bg-[#7B5FA8]"><div class="display text-2xl text-white">Aa</div><div class="text-xs text-white/80 mt-1">White on Plum</div><div class="mono text-[11px] text-white mt-2">5.2 : 1 · AA</div></div>
+      <div class="rounded-2xl p-5 bg-[#2D1B4E]"><div class="display text-2xl text-[#B397D9]">Aa</div><div class="text-xs text-[#F5F2FA]/70 mt-1">Violet on Royal</div><div class="mono text-[11px] text-[#10B981] mt-2">6.0 : 1 · AA</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 04 TYPOGRAPHY ============ -->
+  <section id="type" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">04 — Typography</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-10">Three voices, one rhythm</h2>
+
+    <div class="grid lg:grid-cols-3 gap-5 mb-10">
+      <div class="rounded-[2rem] bg-[#2D1B4E] text-[#F5F2FA] p-7">
+        <div class="eyebrow text-[#B397D9] mb-4">Display</div>
+        <div class="display text-7xl leading-none mb-4">Aa</div>
+        <div class="text-lg font-bold">Cabinet Grotesk</div>
+        <div class="text-xs text-white/60 mt-1">ExtraBold 800 · tracking −0.03em</div>
+        <div class="text-xs text-white/60 mt-3">Headlines, hero titles, card titles</div>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-7">
+        <div class="eyebrow text-[#7B5FA8] mb-4">Text & UI</div>
+        <div class="text-7xl leading-none mb-4 font-light text-[#1E1136]">Aa</div>
+        <div class="text-lg font-bold text-[#1E1136]">Satoshi</div>
+        <div class="text-xs text-[#6E5D8A] mt-1">Light 300 · Regular 400 · Medium 500 · Bold 700</div>
+        <div class="text-xs text-[#6E5D8A] mt-3">Body copy, navigation, labels, buttons</div>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-7">
+        <div class="eyebrow text-[#7B5FA8] mb-4">Data</div>
+        <div class="mono text-6xl leading-none mb-4 text-[#7B5FA8] font-bold">0.1</div>
+        <div class="text-lg font-bold text-[#1E1136]">Azeret Mono</div>
+        <div class="text-xs text-[#6E5D8A] mt-1">Regular 400 · Medium 500 · Bold 700 · tabular</div>
+        <div class="text-xs text-[#6E5D8A] mt-3">Balances, returns, IRR, tables</div>
+      </div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Type Scale</div>
+    <div class="divide-y divide-[rgba(45,27,78,.08)] border-y border-[rgba(45,27,78,.08)]">
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">H1 · 60/66 · 800</div><div class="display text-4xl sm:text-6xl text-[#1E1136] leading-[1.1] truncate">Calm capital.</div></div>
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">H2 · 36/44 · 700</div><div class="display text-3xl sm:text-4xl text-[#1E1136]">Portfolio sleeves</div></div>
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">H3 · 20/28 · 700</div><div class="display text-xl text-[#1E1136]">Senior Secured Yield Pool</div></div>
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">Eyebrow · 12 · 700</div><div class="eyebrow text-[#7B5FA8]">Active allocations</div></div>
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">Lead · 18/29 · 300</div><div class="text-lg font-light text-[#3D2B5E] leading-relaxed">Your capital remains anchored in low-volatility preservation tiers.</div></div>
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">Body · 14/23 · 400</div><div class="text-sm text-[#3D2B5E] leading-relaxed">First-lien institutional credit facilities with collateralized downside protection.</div></div>
+      <div class="grid grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] gap-4 py-4 items-baseline"><div class="mono text-[11px] text-[#6E5D8A]">Data · 32 · 700</div><div class="mono text-3xl font-bold text-[#1E1136]">₹3,142,080 <span class="text-base text-[#059669]">+25.7%</span></div></div>
+    </div>
+    <p class="text-xs text-[#6E5D8A] mt-4">Fonts are free via Fontshare. This preview falls back to system fonts where they can't load.</p>
+  </section>
+
+  <!-- ============ 05 VOICE ============ -->
+  <section id="voice" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">05 — Voice & Tone</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-10">We speak like a trusted steward</h2>
+
+    <div class="grid md:grid-cols-3 gap-5 mb-10">
+      <div class="card rounded-[2rem] p-6"><h3 class="text-lg text-[#1E1136] mb-2">Calm, not cold</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">Measured and reassuring. We never create urgency or fear around money.</p></div>
+      <div class="card rounded-[2rem] p-6"><h3 class="text-lg text-[#1E1136] mb-2">Precise, not technical</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">Exact numbers, plain words. Jargon is translated, never assumed.</p></div>
+      <div class="card rounded-[2rem] p-6"><h3 class="text-lg text-[#1E1136] mb-2">Confident, not boastful</h3><p class="text-sm text-[#3D2B5E]/80 leading-relaxed">We let results speak. No superlatives, no promises of returns.</p></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mb-10">
+      <div class="rounded-[2rem] border border-[#059669]/25 bg-[#059669]/5 p-6">
+        <div class="text-xs font-bold uppercase tracking-widest text-[#059669] mb-4">✓ We say</div>
+        <ul class="space-y-3 text-sm text-[#1E1136]">
+          <li>"Your principal is secured. Growth this quarter: +2.1%."</li>
+          <li>"Rebalancing window opens in 12 days."</li>
+          <li>"This sleeve has a historical max drawdown of −1.2%."</li>
+        </ul>
+      </div>
+      <div class="rounded-[2rem] border border-[#E11D48]/25 bg-[#E11D48]/5 p-6">
+        <div class="text-xs font-bold uppercase tracking-widest text-[#E11D48] mb-4">✕ We don't say</div>
+        <ul class="space-y-3 text-sm text-[#1E1136]">
+          <li>"🚀 Crush the market with explosive gains!"</li>
+          <li>"Act now — this opportunity won't last!"</li>
+          <li>"Guaranteed returns with zero risk."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rounded-[2rem] bg-[#2D1B4E] text-[#F5F2FA] p-7 sm:p-9">
+      <div class="eyebrow text-[#B397D9] mb-4">Taglines</div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div><div class="display text-2xl">Calm wealth. Zero compromise.</div><div class="text-xs text-white/50 mt-2">Primary</div></div>
+        <div><div class="display text-2xl">Growth, secured.</div><div class="text-xs text-white/50 mt-2">Short form / social</div></div>
+        <div><div class="display text-2xl">Start from zero risk.</div><div class="text-xs text-white/50 mt-2">Acquisition campaigns</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ELEMENTS ============ -->
+  <section id="elements" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">06 — Graphic Elements</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-10">Rings, hairlines & soft geometry</h2>
+
+    <div class="grid md:grid-cols-3 gap-5 mb-10">
+      <div class="rounded-[2rem] bg-[#2D1B4E] p-6 h-56 flex flex-col">
+        <div class="flex-1 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-28 h-28"><circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,.08)"/><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.14)"/><circle cx="60" cy="60" r="32" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle cx="60" cy="60" r="32" fill="none" stroke="#B397D9" stroke-width="6" stroke-linecap="round" stroke-dasharray="150 201" transform="rotate(-90 60 60)"/></svg>
+        </div>
+        <div class="text-sm font-bold text-white">Concentric Rings</div><div class="text-xs text-white/55">Progress, cycles, protection</div>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-6 h-56 flex flex-col">
+        <div class="flex-1 flex flex-col justify-center gap-5"><div class="zen-line"></div><div class="w-28 h-px bg-[#B397D9] ml-auto"></div><div class="zen-line"></div></div>
+        <div class="text-sm font-bold text-[#1E1136]">Zen Hairlines</div><div class="text-xs text-[#6E5D8A]">1px fading dividers & KPI rules</div>
+      </div>
+      <div class="rounded-[2rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] p-6 h-56 flex flex-col">
+        <div class="flex-1 flex items-end gap-2 pb-2">
+          <div class="flex-1 rounded-t-lg bg-[#F3EFFA] h-[30%]"></div><div class="flex-1 rounded-t-lg bg-[#E4DAF5] h-[42%]"></div><div class="flex-1 rounded-t-lg bg-[#D2C0ED] h-[55%]"></div><div class="flex-1 rounded-t-lg bg-[#B397D9] h-[68%]"></div><div class="flex-1 rounded-t-lg bg-[#9679C2] h-[82%]"></div><div class="flex-1 rounded-t-lg bg-[#7B5FA8] h-[100%]"></div>
+        </div>
+        <div class="text-sm font-bold text-[#1E1136]">Ascending Gradient</div><div class="text-xs text-[#6E5D8A]">Mist → Plum data progression</div>
+      </div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Corner Radius Scale</div>
+    <div class="flex flex-wrap items-end gap-4 mb-10">
+      <div class="text-center"><div class="w-24 h-24 bg-[#2D1B4E] rounded-[3rem]"></div><div class="mono text-[11px] text-[#6E5D8A] mt-2">48 · Hero</div></div>
+      <div class="text-center"><div class="w-24 h-24 bg-[#3D2B5E] rounded-[2.5rem]"></div><div class="mono text-[11px] text-[#6E5D8A] mt-2">40 · Card</div></div>
+      <div class="text-center"><div class="w-24 h-24 bg-[#7B5FA8] rounded-[2rem]"></div><div class="mono text-[11px] text-[#6E5D8A] mt-2">32 · Callout</div></div>
+      <div class="text-center"><div class="w-24 h-24 bg-[#B397D9] rounded-2xl"></div><div class="mono text-[11px] text-[#6E5D8A] mt-2">16 · Input</div></div>
+      <div class="text-center"><div class="w-24 h-24 bg-[#E4DAF5] rounded-xl"></div><div class="mono text-[11px] text-[#6E5D8A] mt-2">12 · Control</div></div>
+      <div class="text-center"><div class="w-24 h-10 bg-[#F3EFFA] rounded-full border border-[rgba(45,27,78,.08)]"></div><div class="mono text-[11px] text-[#6E5D8A] mt-2">Pill · Buttons</div></div>
+    </div>
+
+    <div class="eyebrow text-[#6E5D8A] mb-4">Iconography</div>
+    <div class="flex flex-wrap gap-3 mb-3">
+      <!-- Lucide-style 1.5px line icons -->
+      <span class="w-14 h-14 rounded-2xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] flex items-center justify-center"><svg width="24" height="24" fill="none" stroke="#2D1B4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <span class="w-14 h-14 rounded-2xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] flex items-center justify-center"><svg width="24" height="24" fill="none" stroke="#2D1B4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+      <span class="w-14 h-14 rounded-2xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] flex items-center justify-center"><svg width="24" height="24" fill="none" stroke="#2D1B4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+      <span class="w-14 h-14 rounded-2xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] flex items-center justify-center"><svg width="24" height="24" fill="none" stroke="#2D1B4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0110 10H12z"/></svg></span>
+      <span class="w-14 h-14 rounded-2xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] flex items-center justify-center"><svg width="24" height="24" fill="none" stroke="#2D1B4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <span class="w-14 h-14 rounded-2xl bg-[#2D1B4E] flex items-center justify-center"><svg width="24" height="24" fill="none" stroke="#B397D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span>
+    </div>
+    <p class="text-xs text-[#6E5D8A]">Lucide line icons · 1.5px stroke · rounded caps · Royal on light, Violet-Silver on dark.</p>
+  </section>
+
+  <!-- ============ 07 UI ============ -->
+  <section id="ui" class="scroll-mt-20 rounded-[2.5rem] overflow-hidden border border-[rgba(45,27,78,.08)]">
+    <div class="bg-[#2D1B4E] text-[#F5F2FA] px-6 sm:px-14 py-10">
+      <div class="eyebrow text-[#B397D9] mb-3">07 — UI Components</div>
+      <h2 class="text-3xl sm:text-4xl text-white mb-6">Core building blocks</h2>
+      <div class="flex flex-wrap gap-3">
+        <button class="px-6 py-2.5 rounded-full bg-[#B397D9] text-[#2D1B4E] text-xs font-bold uppercase tracking-widest">Primary · Dark</button>
+        <button class="px-6 py-2.5 rounded-full border border-[#B397D9]/50 text-[#B397D9] text-xs font-bold uppercase tracking-widest hover:bg-[#B397D9] hover:text-[#2D1B4E] transition">Ghost · Dark</button>
+        <button class="px-6 py-2.5 rounded-full bg-white text-[#2D1B4E] text-xs font-bold uppercase tracking-widest">Inverse</button>
+      </div>
+    </div>
+    <div class="bg-white px-6 sm:px-14 py-10 grid lg:grid-cols-2 gap-8">
+      <div class="space-y-6">
+        <div class="flex flex-wrap gap-3">
+          <button class="px-6 py-2.5 rounded-full bg-[#7B5FA8] hover:bg-[#6A4E96] text-white text-xs font-bold uppercase tracking-widest transition">Primary</button>
+          <button class="px-6 py-2.5 rounded-full border border-[#7B5FA8] text-[#7B5FA8] hover:bg-[#7B5FA8] hover:text-white text-xs font-bold uppercase tracking-widest transition">Secondary</button>
+          <button class="px-6 py-2.5 rounded-full text-[#6E5D8A] hover:text-[#1E1136] text-xs font-bold uppercase tracking-widest">Tertiary</button>
+        </div>
+        <input placeholder="Search sleeves…" class="w-full bg-[#FAF8FD] border border-[rgba(45,27,78,.15)] rounded-2xl px-4 py-3 text-sm text-[#1E1136] placeholder:text-[#6E5D8A]/70 focus:outline-none focus:border-[#7B5FA8]" />
+        <div class="inline-flex p-1 bg-[#F3EFFA] rounded-2xl text-xs font-semibold">
+          <span class="px-4 py-1.5 rounded-xl bg-[#7B5FA8] text-white">All</span><span class="px-4 py-1.5 text-[#3D2B5E]">Tier 1</span><span class="px-4 py-1.5 text-[#3D2B5E]">Debt Haven</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#059669]/10 text-[#059669] text-xs font-bold">+25.7%</span>
+          <span class="px-3 py-1 rounded-full bg-[#7B5FA8]/10 text-[#7B5FA8] text-xs font-bold">94% Match</span>
+          <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[rgba(45,27,78,.1)] text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Private Credit</span>
+          <span class="px-3 py-1 rounded-full bg-[#D97706]/10 text-[#B45309] text-xs font-bold">Review</span>
+        </div>
+      </div>
+      <div class="card rounded-[2rem] p-7">
+        <div class="flex items-center justify-between mb-5">
+          <span class="px-3 py-1 rounded-full bg-[#FAF8FD] border border-[rgba(45,27,78,.1)] text-[#6E5D8A] text-xs font-bold uppercase tracking-wider">Tier 1 Alpha</span>
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-[#7B5FA8] bg-[#7B5FA8]/20"></span>
+        </div>
+        <h3 class="text-xl text-[#1E1136] mb-2">Sovereign Treasury Ladder</h3>
+        <p class="text-sm text-[#3D2B5E]/80 mb-6">Short-duration sovereign bills for zero principal volatility.</p>
+        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[rgba(45,27,78,.08)]">
+          <div><div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Target IRR</div><div class="mono font-bold text-[#059669]">5.40%</div></div>
+          <div><div class="text-xs uppercase tracking-wider text-[#6E5D8A]">Allocation</div><div class="mono font-bold text-[#1E1136]">₹1,280,000</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 APPLICATIONS ============ -->
+  <section id="applications" class="scroll-mt-20 rounded-[2.5rem] bg-white border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-12">
+    <div class="eyebrow text-[#7B5FA8] mb-3">08 — Brand Applications</div>
+    <h2 class="text-3xl sm:text-4xl text-[#1E1136] mb-10">The brand in the world</h2>
+
+    <!-- Business cards -->
+    <div class="eyebrow text-[#6E5D8A] mb-4">Business Card · 85 × 55 mm</div>
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      <div class="aspect-[85/55] rounded-2xl bg-[#2D1B4E] shadow-2xl relative overflow-hidden flex items-center justify-center">
+        <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full border-[18px] border-[#B397D9]/15"></div>
+        <span data-logo="lockup" data-variant="dark" data-size="40"></span>
+      </div>
+      <div class="aspect-[85/55] rounded-2xl bg-white shadow-2xl border border-[rgba(45,27,78,.08)] p-6 sm:p-8 flex flex-col justify-between">
+        <div class="flex items-start justify-between">
+          <div><div class="display text-xl text-[#1E1136]">Dana Reyes</div><div class="eyebrow text-[10px] text-[#7B5FA8] mt-1">Wealth Steward</div></div>
+          <span data-logo="mark" data-variant="light" data-size="30"></span>
+        </div>
+        <div>
+          <div class="zen-line mb-3"></div>
+          <div class="text-xs text-[#3D2B5E] space-y-0.5"><div>dana@zeroinvest.com</div><div class="mono">+1 (415) 555 0100</div><div>zeroinvest.com</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 mb-12">
+      <!-- Social post -->
+      <div>
+        <div class="eyebrow text-[#6E5D8A] mb-4">Social Post · 1:1</div>
+        <div class="aspect-square rounded-2xl bg-[#2D1B4E] p-7 flex flex-col justify-between relative overflow-hidden shadow-xl">
+          <svg viewBox="0 0 200 200" class="absolute -right-10 -top-10 w-56 h-56 opacity-90"><circle cx="100" cy="100" r="62" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="16"/><circle cx="100" cy="100" r="62" fill="none" stroke="#7B5FA8" stroke-width="16" stroke-linecap="round" stroke-dasharray="292 390" transform="rotate(-90 100 100)"/></svg>
+          <div class="eyebrow text-[#B397D9] text-[10px] relative">Q4 Stewardship Report</div>
+          <div class="relative">
+            <div class="mono text-5xl font-bold text-white">−0.0%</div>
+            <div class="display text-xl text-[#F5F2FA] mt-1">Principal lost this year.</div>
+            <div class="flex items-center justify-between mt-6"><span data-logo="lockup" data-variant="dark" data-size="20"></span><span class="text-[10px] text-white/50">Growth, secured.</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- App icon + splash -->
+      <div>
+        <div class="eyebrow text-[#6E5D8A] mb-4">App Icon & Splash</div>
+        <div class="aspect-square rounded-2xl bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] flex items-center justify-center gap-6">
+          <div class="text-center">
+            <div class="w-24 h-24 rounded-[1.6rem] bg-[#2D1B4E] flex items-center justify-center shadow-xl"><span data-logo="mark" data-variant="dark" data-size="60" data-nohorizon="1"></span></div>
+            <div class="text-xs text-[#3D2B5E] mt-2 font-medium">ZeroInvest</div>
+          </div>
+          <div class="w-28 h-52 rounded-[1.4rem] bg-[#2D1B4E] border-4 border-[#1E1136] flex flex-col items-center justify-center gap-2 shadow-xl">
+            <span data-logo="mark" data-variant="dark" data-size="36"></span>
+            <span class="text-[9px] font-bold tracking-[0.25em] text-[#F5F2FA]">ZERO INVEST</span>
+          </div>
+        </div>
+      </div>
+      <!-- Email signature -->
+      <div>
+        <div class="eyebrow text-[#6E5D8A] mb-4">Email Signature</div>
+        <div class="aspect-square rounded-2xl bg-white border border-[rgba(45,27,78,.08)] p-6 flex flex-col justify-center">
+          <div class="text-sm text-[#3D2B5E] mb-5">Warm regards,</div>
+          <div class="flex gap-4 items-start border-l-2 border-[#7B5FA8] pl-4">
+            <div>
+              <div class="font-bold text-[#1E1136]">Dana Reyes</div>
+              <div class="text-xs text-[#7B5FA8] font-semibold">Wealth Steward · ZeroInvest</div>
+              <div class="text-xs text-[#6E5D8A] mt-2">dana@zeroinvest.com</div>
+              <div class="text-xs text-[#6E5D8A] mono">+1 (415) 555 0100</div>
+            </div>
+          </div>
+          <div class="mt-5"><span data-logo="lockup" data-variant="light" data-size="18"></span></div>
+          <div class="text-[10px] text-[#9A8CB3] mt-3 leading-relaxed">Investing involves risk. Past performance does not guarantee future results.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web hero application -->
+    <div class="eyebrow text-[#6E5D8A] mb-4">Website · Hero to Canvas Transition</div>
+    <div class="rounded-[2rem] overflow-hidden border border-[rgba(45,27,78,.1)] shadow-xl">
+      <div class="bg-[#2D1B4E] px-6 sm:px-10 py-4 flex items-center justify-between border-b border-white/10">
+        <span data-logo="lockup" data-variant="dark" data-size="22"></span>
+        <div class="hidden sm:flex gap-6 text-[10px] uppercase tracking-[0.2em] text-white/70"><span>Presence</span><span>Discovery</span><span>Benchmarks</span></div>
+        <span class="px-4 py-1.5 rounded-full bg-[#B397D9] text-[#2D1B4E] text-[10px] font-bold uppercase tracking-widest">Get Started</span>
+      </div>
+      <div class="bg-[#2D1B4E] px-6 sm:px-10 py-12">
+        <div class="eyebrow text-[#B397D9] text-[10px] mb-3">Start from zero risk</div>
+        <div class="display text-3xl sm:text-5xl text-white leading-[1.05] max-w-xl">Calm wealth.<br/>Zero compromise.</div>
+      </div>
+      <div class="bg-white px-6 sm:px-10 py-8 grid grid-cols-3 gap-4">
+        <div class="card rounded-2xl p-4"><div class="text-[10px] uppercase tracking-widest text-[#6E5D8A]">Avg. IRR</div><div class="mono text-xl font-bold text-[#059669]">8.4%</div></div>
+        <div class="card rounded-2xl p-4"><div class="text-[10px] uppercase tracking-widest text-[#6E5D8A]">Max Drawdown</div><div class="mono text-xl font-bold text-[#1E1136]">−1.2%</div></div>
+        <div class="card rounded-2xl p-4"><div class="text-[10px] uppercase tracking-widest text-[#6E5D8A]">Hidden Fees</div><div class="mono text-xl font-bold text-[#7B5FA8]">₹0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rounded-[2.5rem] bg-[#FAF8FD] border border-[rgba(45,27,78,.08)] px-6 sm:px-14 py-8 flex flex-wrap items-center justify-between gap-4">
+    <span data-logo="lockup" data-variant="light" data-size="26"></span>
+    <span class="text-xs text-[#6E5D8A]">Brand Identity Kit v2.0 · Built on ZeroInvest Design System tokens</span>
+  </footer>
+</main>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-4 py-2 rounded-full bg-[#1E1136] text-[#F5F2FA] text-xs font-semibold shadow-xl">Copied</div>
+
+<script>
+  // ---- Logo renderer (single source of truth for the mark) ----
+  const PALETTE = {
+    dark:        { ring:'', arc:'#F5F2FA', dot:'#E9C98B', text:'#F5F2FA', sub:'rgba(245,242,250,.75)' },
+    light:       { ring:'', arc:'#2D1B4E', dot:'#B8893A', text:'#1E1136', sub:'#3D2B5E' },
+    'mono-white':{ ring:'rgba(255,255,255,.35)', arc:'#FFFFFF', dot:'#FFFFFF', text:'#FFFFFF', sub:'rgba(255,255,255,.85)' },
+  };
+  function markSVG(size, c, noHorizon) {
+    // 48-unit grid: arc r=14 (stroke 5, 270°), champagne core dot (r=2.8) at 45° in open quadrant
+    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-label="ZeroInvest mark" style="display:block">
+      
+      <circle cx="24" cy="24" r="14" fill="none" stroke="${c.arc}" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="65.97 87.96" transform="rotate(-90 24 24)"/>
+      <circle cx="14.1" cy="14.1" r="2.8" fill="${c.dot}"/>
+    </svg>`;
+  }
+  function wordmark(size, c, stacked) {
+    const fs = Math.max(10, Math.round(size * 0.36));
+    return `<span style="font-family:'Cabinet Grotesk',-apple-system,'Segoe UI',sans-serif;font-size:${fs}px;letter-spacing:.22em;line-height:1;white-space:nowrap;${stacked?'display:block;text-align:center;margin-top:'+Math.round(size*0.22)+'px':''}">
+      <span style="font-weight:800;color:${c.text}">ZERO</span><span style="font-weight:300;color:${c.sub};margin-left:.35em">INVEST</span></span>`;
+  }
+  document.querySelectorAll('[data-logo]').forEach(el => {
+    const type = el.dataset.logo, size = +el.dataset.size || 40;
+    const c = PALETTE[el.dataset.variant || 'light'];
+    const noH = el.dataset.nohorizon === '1';
+    if (type === 'mark') { el.innerHTML = markSVG(size, c, noH); el.style.display = el.style.display || 'inline-block'; }
+    else if (type === 'stacked') { el.innerHTML = `<span style="display:inline-flex;flex-direction:column;align-items:center">${markSVG(size, c)}${wordmark(size*0.75, c, true)}</span>`; }
+    else { el.innerHTML = `<span style="display:inline-flex;align-items:center;gap:${Math.round(size*0.3)}px">${markSVG(size, c)}${wordmark(size, c)}</span>`; }
+  });
+
+  // ---- Copy hex on swatch click ----
+  const toast = document.getElementById('toast');
+  let t;
+  document.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', async () => {
+    const hex = s.dataset.hex;
+    try { await navigator.clipboard.writeText(hex); toast.textContent = `Copied ${hex}`; }
+    catch { toast.textContent = hex; }
+    toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)';
+    clearTimeout(t); t = setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,16px)'; }, 1400);
+  }));
+
+  // ---- Active section highlight ----
+  const links = [...document.querySelectorAll('.toc a')];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

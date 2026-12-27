@@ -4,9 +4,9 @@ description: Official ZeroInvest brand identity and v2 design system standard. A
 ---
 # ZeroInvest Brand & Design System (v2.0)
 
-Apply this standard to every artifact created for **ZeroInvest**. Never invent off-palette colors, alternate logos, or hype-driven copy.
+Apply this standard to every artifact created for **ZeroInvest**. Never invent off-palette colors, alternate logos, dry textbook copy, or hype-driven guaranteed-return claims.
 
-Bundled files available via `get_skill_resources`:
+Bundled files available in `divyam96/zeroinvest-design`:
 - `references/tokens.json` — W3C design tokens (single source of truth)
 - `references/tokens.css` — CSS custom properties, Fontshare imports, and utility classes
 - `references/tailwind.preset.js` — Tailwind CSS preset
@@ -17,15 +17,15 @@ Bundled files available via `get_skill_resources`:
 
 ## 1. Surface Split (Non-Negotiable)
 
-- **Deep Royal Purple (`#2D1B4E`)**: Hero sections, top navigation docked over heroes, presentation title/section/key-message/closing slides, and at most one dark anchor card per white page/slide.
+- **Deep Royal Purple (`#2D1B4E`)**: Symbolizes ZeroInvest's lively, playful, and confident educational energy. Used for hero sections, top navigation docked over heroes, presentation title/section/key-message/closing slides, and at most one dark anchor card per white page/slide.
 - **Crisp White (`#FFFFFF`) + Soft (`#FAF8FD`)**: Primary canvas for all data-heavy and working surfaces — dashboards, tables, comparisons, charts, forms, discovery filters, and content slides.
 - **Target surface ratio**: ~55% White · 10% Soft (`#FAF8FD`) · 25% Deep Royal Purple (`#2D1B4E`) · 7% Plum (`#7B5FA8`) · 3% Violet-Silver (`#B397D9`).
 
 ## 2. Color Palette
 
 | Role | Token / Hex | Usage |
-|---|---|---|
-| Hero / Anchor | `#2D1B4E` (Royal) | Heroes, headers over hero, slide dividers |
+| --- | --- | --- |
+| Hero / Anchor | `#2D1B4E` (Royal) | Heroes, headers over hero, slide dividers — embodies playful confidence |
 | Secondary Dark / Body Ink | `#3D2B5E` (Slate) | Translucent hero cards (`rgba(61,43,94,0.38)`), body text on white |
 | Primary Accent | `#7B5FA8` (Plum) | Primary CTAs, active filters, chart peaks, eyebrows on white (hover `#6A4E96` light / `#8B6FB8` dark) |
 | Dark-Surface Highlight | `#B397D9` (Violet-Silver) | Eyebrows, active tabs, and highlights **on dark `#2D1B4E` only** |
@@ -49,7 +49,7 @@ Bundled files available via `get_skill_resources`:
   - Import: `https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&f[]=satoshi@300,400,500,700&f[]=azeret-mono@400,500,700&display=swap`
 - **Presentations / Docs fallback**: `Manrope` (ExtraBold headings, Regular body) + `JetBrains Mono` for numbers.
 - **Scale**: Hero H1 `60px/1.1` · Subpage H1 `48px` · H2 `36px` · Card H3 `20px` · Eyebrow `12px uppercase tracking-[0.35em]` · Lead `18px weight 300` · Body `14px`.
-- **Currency**: Always use **INR (`₹`)** for all monetary figures across web apps, dashboards, tables, charts, presentations, and documents — never USD (`$`).
+- **Currency**: Always use **INR (`₹`)** for all monetary figures across web apps, dashboards, tables, charts, presentations, and documents — never USD (`$`) except for explicit NRI/GIFT City USD sleeves.
 
 ## 5. Geometry, Components & Charts
 
@@ -65,11 +65,16 @@ Bundled files available via `get_skill_resources`:
 - **White (`#FFFFFF`) slides**: Content, KPI Dashboard, Comparison Tables, Charts, Appendix.
 - Place the full lockup top-left on the Title slide only; use the small mark in the footer on white slides. Keep one idea per slide.
 
-## 7. Voice & Tone
+## 7. Voice, Tone & Messaging Lenses (Enforced Across All ZeroInvest Offerings)
 
-- **Calm, not cold · Precise, not technical · Confident, not boastful.**
-- Primary tagline: *"Calm wealth. Zero compromise."* · Short: *"Growth, secured."* · Acquisition: *"Start from zero risk."*
-- Avoid hype, artificial urgency, rocket emojis, or guaranteed-return claims. Include on marketing/external materials: *"Investing involves risk. Past performance does not guarantee future results."*
+- **Lively, friendly, and playfully educational · Clear, never boring or overly descriptive · Confident, not reckless.**
+- **Two Complementary Messaging Lenses:**
+  - **Investing Lens (Core Discipline):** *Secure your foundation first, then move upwards* — protect your original seed and basic needs in Tier 1 before stepping into Tier 2 and Tier 3.
+  - **Marketing Lens (Foundational Hook):** *Beat markets through passive investing* — let ZeroInvest do the heavy lifting through vetted partners with **minimal user intervention**. **Treat your funds like an FD and get your financial needs sorted.**
+- **Educational mission first:** ZeroInvest exists to demystify wealth-building and teach people how the ZeroInvest approach — and underlying instruments like **MLDs** and **Mutual Funds** — make it possible for anyone to beat markets passively and with ease.
+- **Playfulness & warmth:** Deep Royal Purple (`#2D1B4E`) embodies this lively, approachable spirit. Write punchy, human, conversational copy with relatable examples and light playfulness — never stiff, textbook-heavy, or wall-of-text descriptions.
+- **Primary taglines:** *"Calm wealth. Zero compromise."* (primary) · *"Growth, secured."* (short) · *"Start from zero risk."* (acquisition).
+- **Guardrails:** Keep it engaging and optimistic, but never use reckless hype, artificial urgency (*"Act now!"*), rocket emojis, or guaranteed-return claims. Always include on marketing, plans, reports, and external materials: *"Investing involves risk. Past performance does not guarantee future results."*
 
 ## 8. Asset Distribution (GitHub vs. Google Drive)
 
@@ -80,4 +85,3 @@ ZeroInvest maintains two parallel homes for design assets — always respect thi
 - **Google Drive (`zeroinvest-design/`, folder ID `1aOGMoV4MNgTGbxiaNl1MIuonsto2SX4j`) — Strictly Human-Readable Only**:
   - Contains **only** executive/designer-ready formats: full-color PDFs (`ZeroInvest Brand Guidelines.pdf`, `ZeroInvest Brand Identity Kit.pdf`, `ZeroInvest v2 Wireframes.pdf`), `Presentations/ZeroInvest_Presentation_Template.pptx`, and `Logos/` (SVGs + `PNG/`).
   - **Never upload machine/code files** (`.css`, `.json`, `.js`, `.py`, `.html`, `.md`) to the Google Drive folder. When updating guidelines, brand kits, or wireframes, commit source updates to GitHub and export/update full-color PDFs in-place on Google Drive.
-
